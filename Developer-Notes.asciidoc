@@ -1,0 +1,21 @@
+# Developers Notes
+Notes for managing that repo.
+
+
+## Updating readme to next version
+
+```bash
+# Set versions
+export OLDV=3.0.0-beta3
+export NEWV=3.0.0-beta4
+
+# Poke around
+find . -type f \( -not -path "./.git/*" \) -exec grep -aHb --color $OLDV {} \;
+find . -iname "*.yml" -exec sed  "s#onedata/\([[:lower:]]*\):${OLDV}#onedata/\1:${NEWV}#g" {} \;
+
+# and if you are really really sure its working then replace version string
+find . -iname "*.yml" -exec sed -i '' "s#onedata/\([[:lower:]]*\):${OLDV}#onedata/\1:${NEWV}#g" {} \;
+
+# lastly make sure its all ok
+find . -type f \( -not -path "./.git/*" \) -exec grep -aHb --color $NEWV {} \;
+```
