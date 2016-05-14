@@ -1,5 +1,5 @@
 # Developers Notes
-Notes for managing that repo.
+Notes for managing that repo. Tested and used on `zsh 5.0.8` and `OSX 10.11.4`. 
 
 
 ## Updating readme to next version
